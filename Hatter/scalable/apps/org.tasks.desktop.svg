@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+    width="128"
+    height="128"
+    viewBox="0 0 128 128"
+    version="1.1"
+    xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+
+  <defs>
+
+    <linearGradient
+        id="bg"
+        x1="0%"
+        y1="0%"
+        x2="0%"
+        y2="100%">
+      <stop offset="0%" stop-color="#214C6E"/>
+      <stop offset="100%" stop-color="#122A3D"/>
+    </linearGradient>
+
+    <filter
+        id="shadow"
+        x="-0.1"
+        y="-0.1"
+        width="1.2"
+        height="1.2">
+      <feGaussianBlur stdDeviation="2.24"/>
+    </filter>
+
+    <clipPath id="roundedClip">
+      <rect
+          x="8"
+          y="8"
+          width="112"
+          height="112"
+          rx="26"
+          ry="26"/>
+    </clipPath>
+
+  </defs>
+
+  <rect
+      x="8"
+      y="10.624"
+      width="112"
+      height="112"
+      rx="26"
+      ry="26"
+      fill="#000000"
+      opacity="0.25"
+      filter="url(#shadow)"/>
+
+
+
+
+
+  <image
+      x="6"
+      y="6"
+      width="116"
+      height="116"
+      preserveAspectRatio="xMidYMid slice"
+      clip-path="url(#roundedClip)"
+      xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAACKUExURSGW8yCW8yKX8x+V8y+c9JXN+WC09i2c9KXV+v///+Ty/V+z9v7+/1+09tnt/T2j9Pb7/4bG+SaZ84XG+SSX81iw9mK191qx9uLx/ez2/mq59yCV8+Hx/ev1/lux9kuq9eDw/Tqi9L7h/L3g+2q49y+d9On0/sPj/Pz+/77g+zyj9Gm49yaY8x6V8+ninUwAAAABYktHRAnx2aXsAAAAB3RJTUUH6gwQFQQJ6b804QAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0xMi0xNlQyMTowNDowOSswMDowMBsCW+MAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjYtMTItMTZUMjE6MDQ6MDkrMDA6MDBqX+NfAAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTEyLTE2VDIxOjA0OjA5KzAwOjAwPUrCgAAAAVZJREFUeNrtmldOA0EQBdcMYI/JOawJJsf7Xw8hgpeNjVC/llDVAabK/pjplrYoAAAAAAAAAABAwGhpFOpPyyurKdI/nuTpWlxBGk/Wc2DBhz+u4MsfVbDwxxRU/TlPN2L9OW9uaf+Dun97ZzfWv7cvvRDx48ePHz9+/Pjx48f/xzN/scK4+A8OzWe4+I+OT07LSP8s5zNbgZvfWODoNxW4+g0FHv7yfLY4cKDA5fdfXFaP7C1wuf/K+VU2Fjjdv2l+bStwu/+NBY7vj6nA9f0zFDi/v4MF7u//QIFg/ugtkMw/PQWi+auzQDb/dRQI58/WAun821Ignr8bBTe34vm/XnB3/yD1Nwuy2N9bINq/Ogtk+19HgXD/bC2Q7r8tBeL9u1Gg3v/rBXJ/rSDA/6MgxF8pCPJ/F4T5PwsC/e8Fj6H+okhPzy+xHwSVr6F6AAAAAPinvAGtgUvcEWG2yAAAAABJRU5ErkJggg=="/>
+
+</svg>
