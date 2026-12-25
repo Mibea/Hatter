@@ -37,6 +37,7 @@ cd "$SCRIPT_DIR"
 readonly INPUT_DIR="Building-blocks/Colour-icon"
 readonly INDEX_TEMPLATE="Building-blocks/index.theme"
 readonly BASE_SRC="Hatter"
+readonly MONO_SRC="Building-blocks/Hatter-mono"
 
 
 # Marker that identifies the icons which need a Yaru-specific recolour.
@@ -58,7 +59,7 @@ done
 readonly COLOUR_THEMES YARU_THEMES
 
 # Every theme folder this script can ever generate.
-readonly ALL_THEMES=(Hatter "${COLOUR_THEMES[@]}" "${YARU_THEMES[@]}")
+readonly ALL_THEMES=(Hatter Hatter-mono "${COLOUR_THEMES[@]}" "${YARU_THEMES[@]}")
 
 # --------------------------------------------------
 # Helpers
@@ -72,6 +73,7 @@ Generates Hatter icon themes into a destination directory.
 
 Targets (at least one target or --all is required, unless --list is used):
   Hatter          the base theme
+  Hatter-mono     the mono theme (copied as is)
   colours         all colour variants (Hatter-Blue ... Hatter-Yellow)
   yaru            all Yaru colour variants (Hatter-Yaru-Blue ... Hatter-Yaru-Yellow)
   all             everything (same as --all)
@@ -490,6 +492,7 @@ DEST_DIR="$(cd -- "$DEST_DIR" && pwd)"
 # --------------------------------------------------
 
 BUILD_BASE=0
+BUILD_MONO=0
 BUILD_COLOURS=()
 BUILD_YARU_COLOURS=()
 INDEX_THEMES=()
@@ -497,6 +500,8 @@ INDEX_THEMES=()
 for theme in "${SELECTED_THEMES[@]}"; do
     if [[ "$theme" == "Hatter" ]]; then
         BUILD_BASE=1
+    elif [[ "$theme" == "Hatter-mono" ]]; then
+        BUILD_MONO=1
     elif in_array "$theme" "${YARU_THEMES[@]}"; then
         BUILD_YARU_COLOURS+=("${theme#Hatter-Yaru-}")
         INDEX_THEMES+=("$theme")
@@ -512,6 +517,15 @@ if ((${#BUILD_COLOURS[@]} > 0 || ${#BUILD_YARU_COLOURS[@]} > 0)); then
 fi
 if ((BUILD_BASE)); then
     [[ -d "$BASE_SRC" ]] || die "source folder not found: $BASE_SRC"
+fi
+if ((BUILD_MONO)); then
+    command -v python3 >/dev/null 2>&1 || die "python3 is required to build Hatter-mono"
+    [[ -f "Building-blocks/mono.py" ]] || die "script not found: Building-blocks/mono.py"
+    (cd Building-blocks && python3 mono.py)
+fi
+if ((BUILD_MONO)); then
+    [[ -d "$MONO_SRC" ]] || die "source folder not found: $MONO_SRC"
+    [[ -f "$MONO_SRC/index.theme" ]] || die "index.theme not found in $MONO_SRC"
 fi
 
 # --------------------------------------------------
@@ -547,6 +561,11 @@ trap cleanup EXIT
 if ((BUILD_BASE)); then
     cp -a "$BASE_SRC" "$DEST_DIR/"
     printf 'Built Hatter\n'
+fi
+
+if ((BUILD_MONO)); then
+    cp -a "$MONO_SRC" "$DEST_DIR/"
+    printf 'Built Hatter-mono\n'
 fi
 
 if ((${#BUILD_COLOURS[@]} > 0)); then
@@ -613,4 +632,7 @@ if command -v gtk-update-icon-cache >/dev/null 2>&1; then
     done
 else
     printf 'Warning: gtk-update-icon-cache not found, icon caches were not updated\n' >&2
+fi
+if ((BUILD_MONO)); then
+    rm -rf -- "${SCRIPT_DIR:?}/${MONO_SRC:?}"
 fi

@@ -46,17 +46,19 @@ if [[ -z "$choice" ]]; then
     printf '  2) Hatter + colour variants\n'
     printf '  3) Hatter + Yaru colour variants\n'
     printf '  4) Hatter + colour variants + Yaru colour variants\n'
-    printf '  5) Everything\n\n'
+    printf '  5) Hatter-mono\n'
+    printf '  6) Everything\n\n'
+   
 
     while true; do
-        read -r -p 'Your choice [1-5]: ' choice || {
+        read -r -p 'Your choice [1-6]: ' choice || {
             printf '\nNo input received. Aborting.\n' >&2
             exit 1
         }
-        [[ "$choice" =~ ^[1-5]$ ]] && break
+        [[ "$choice" =~ ^[1-6]$ ]] && break
         printf 'Invalid choice, please enter a number from 1 to 6.\n' >&2
     done
-elif [[ ! "$choice" =~ ^[1-5]$ ]]; then
+elif [[ ! "$choice" =~ ^[1-6]$ ]]; then
     printf 'Invalid argument: %s (expected a number from 1 to 6)\n' "$choice" >&2
     exit 1
 fi
@@ -66,7 +68,8 @@ case "$choice" in
     2) targets=(Hatter colours) ;;
     3) targets=(Hatter yaru) ;;
     4) targets=(Hatter colours yaru) ;;
-    5) targets=(all) ;;
+    5) targets=(Hatter-mono) ;;
+    6) targets=(all) ;;
 esac
 
 # --------------------------------------------------
